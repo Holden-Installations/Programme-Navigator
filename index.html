@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programme Navigator — Holden</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/monday-sdk-js/dist/main.js"></script>
+<link rel="stylesheet" href="./css/navigator-styles.css?v=20261210">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="logo-mark">H</div>
+    <span class="topbar-title">Programme Navigator</span>
+    <span class="topbar-divider"></span>
+    <span class="topbar-sub">Unified Delivery Framework Programme — Holden</span>
+  </div>
+  <div class="topbar-right">Updated Dec 2026</div>
+</div>
+
+<div class="tabbar">
+  <button class="tabbtn active" type="button" data-tab="tab-map">Board Map</button>
+  <button class="tabbtn" type="button" data-tab="tab-flow">Process Flow</button>
+</div>
+
+<div class="wrap tabpanel active" id="tab-map">
+
+  <div class="error-banner" id="error-banner"></div>
+
+  <div class="intro">
+    <h1>Where everything lives</h1>
+    <p>A won tender stands up a project on the Projects board. From there, every project runs its own Project Board, created from the standard template, and feeds five shared board groups that give a single view across the whole portfolio. Click any board to open it in monday.</p>
+  </div>
+
+  <div class="map">
+    <svg id="lines" aria-hidden="true"></svg>
+
+    <div class="tier tier-sales">
+      <a class="card card-sales" id="node-sales" href="https://hol-den.monday.com/boards/5100466464" target="_blank" rel="noopener">
+        <span class="card-kicker">Sales</span>
+        <span class="card-title">Tenders</span>
+        <span class="card-desc">Live tenders, grouped by live / won / lost. Marking a tender won stands up its project record on Projects.</span>
+        <div class="card-foot"><span class="card-tag">Where work starts</span><span class="card-open">↗</span></div>
+      </a>
+    </div>
+
+    <div class="tier tier-hub">
+      <div class="card card-hub" id="node-portfolio">
+        <span class="card-kicker">Portfolio — core board</span>
+        <span class="card-title">Projects</span>
+        <span class="card-desc">The master registry — one record per live project: health, stage, priority, timeline and the team assigned.</span>
+        <div class="hub-siblings">
+          <a href="https://hol-den.monday.com/boards/5100472478" target="_blank" rel="noopener">Client Register ↗</a>
+          <a href="https://hol-den.monday.com/boards/5100466618" target="_blank" rel="noopener">Escalations ↗</a>
+          <a href="https://hol-den.monday.com/boards/5101238414" target="_blank" rel="noopener">Events ↗</a>
+          <a href="https://hol-den.monday.com/boards/5103506035" target="_blank" rel="noopener">O&amp;M Documentation ↗</a>
+        </div>
+        <span class="snapshot-note">Live projects on this board:</span>
+        <div class="project-rows" id="project-rows">
+          <div class="project-loading">Loading projects...</div>
+        </div>
+        <a class="card-foot-link" href="https://hol-den.monday.com/boards/5100469221" target="_blank" rel="noopener">
+          <span class="card-tag">Core board</span>
+          <span class="card-open">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="tier tier-branches">
+
+      <div class="card card-branch" id="node-design">
+        <span class="card-kicker">Shared board group</span>
+        <span class="card-title">Design</span>
+        <ul class="board-list">
+          <li><a href="https://hol-den.monday.com/boards/5100466592" target="_blank" rel="noopener">Packages ↗</a><p>Design and procurement packages, their programme and criticality. Deliverables sit under each package.</p></li>
+          <li><a href="https://hol-den.monday.com/boards/5100466600" target="_blank" rel="noopener">Revisions ↗</a><p>Drawing and submittal revision register, one current revision per deliverable.</p></li>
+          <li><a href="https://hol-den.monday.com/boards/5100466608" target="_blank" rel="noopener">Requests for Information ↗</a><p>RFIs raised from site and chased to a response.</p></li>
+        </ul>
+        <button class="process-toggle" type="button" aria-expanded="false" data-panel="panel-design">
+          <span>How this fits together</span><span class="chevron">+</span>
+        </button>
+        <div class="process-panel" id="panel-design">
+          <ol>
+            <li>Packages are created automatically when a project is set to Programme Set.</li>
+            <li>Deliverables are added under each package; each one creates a record on Revisions, or a Call-Off.</li>
+            <li>Revisions track each drawing or submittal through internal review, issue and client comments.</li>
+            <li>RFIs are raised against the project when more information is needed.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="card card-branch" id="node-commercial">
+        <span class="card-kicker">Shared board group</span>
+        <span class="card-title">Commercial &amp; Finance</span>
+        <ul class="board-list">
+          <li><a href="https://hol-den.monday.com/boards/5100466517" target="_blank" rel="noopener">Material Orders ↗</a><p>The procurement schedule: every work package, its budget, route and award status.</p></li>
+          <li><a href="https://hol-den.monday.com/boards/5109239190" target="_blank" rel="noopener">Bulk Orders ↗</a><p>Supplier selection: RFQs, quotes and the chosen supplier per package.</p></li>
+          <li><a href="https://hol-den.monday.com/boards/5100466561" target="_blank" rel="noopener">Call-Offs ↗</a><p>Call-offs against framework and direct POs, with a delivery log per drop.</p></li>
+          <li><a href="https://hol-den.monday.com/boards/5100466534" target="_blank" rel="noopener">Purchase Orders ↗</a><p>POs from request to close, created in Xero.</p></li>
+          <li><a href="https://hol-den.monday.com/boards/5105206738" target="_blank" rel="noopener">Goods Received ↗</a><p>Deliveries received against PO lines.</p></li>
+          <li><a href="https://hol-den.monday.com/boards/5100466693" target="_blank" rel="noopener">Invoices ↗</a><p>Supplier bills from Xero, matched to their PO.</p></li>
+          <li><a href="https://hol-den.monday.com/boards/5100466671" target="_blank" rel="noopener">Supplier Register ↗</a><p>Approved suppliers with insurance and payment terms.</p></li>
+          <li><a href="https://hol-den.monday.com/boards/5100466574" target="_blank" rel="noopener">Variation Orders ↗</a><p>Variations from identification to client decision.</p></li>
+        </ul>
+        <button class="process-toggle" type="button" aria-expanded="false" data-panel="panel-commercial">
+          <span>How this fits together</span><span class="chevron">+</span>
+        </button>
+        <div class="process-panel" id="panel-commercial">
+          <ol>
+            <li>Material Orders are created from the project programme, one per work package.</li>
+            <li>Supplier selection runs on Bulk Orders: RFQs out, quotes back, supplier chosen.</li>
+            <li>A Purchase Order is raised for the chosen supplier and created in Xero.</li>
+            <li>Call-Offs from Design are linked to their PO, with a delivery log per drop.</li>
+            <li>Deliveries are booked on Goods Received; supplier invoices are matched to the PO.</li>
+            <li>Variation Orders are tracked through to the client decision.</li>
+            <li>Supplier Register holds the approved suppliers used throughout.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="card card-branch" id="node-hs">
+        <span class="card-kicker">Shared board group</span>
+        <span class="card-title">Health &amp; Safety</span>
+        <ul class="board-list">
+          <li><a href="https://hol-den.monday.com/boards/5106952945" target="_blank" rel="noopener">Subcontractors ↗</a><p>Subcontractors with trade, contacts, insurance and safety documents.</p></li>
+          <li><a href="https://hol-den.monday.com/boards/5106953098" target="_blank" rel="noopener">Workers ↗</a><p>Individual workers and their project link.</p></li>
+          <li><a href="https://hol-den.monday.com/boards/5106968069" target="_blank" rel="noopener">Weekly Labour ↗</a><p>Weekly headcount and hours per project.</p></li>
+          <li><a href="https://hol-den.monday.com/boards/5106969143" target="_blank" rel="noopener">Leading indicators ↗</a><p>Proactive site activity, such as toolbox talks and inspections.</p></li>
+          <li><a href="https://hol-den.monday.com/boards/5106830218" target="_blank" rel="noopener">Lagging indicator ↗</a><p>Incidents and non-compliances.</p></li>
+          <li><a href="https://hol-den.monday.com/boards/5106830942" target="_blank" rel="noopener">Corrective Actions ↗</a><p>Actions raised from site activity and incidents, tracked to closure.</p></li>
+          <li><a href="https://hol-den.monday.com/boards/5106971717" target="_blank" rel="noopener">Site Performance ↗</a><p>Weekly site performance: headcount, hours, incidents and rates.</p></li>
+        </ul>
+        <button class="process-toggle" type="button" aria-expanded="false" data-panel="panel-hs">
+          <span>How this fits together</span><span class="chevron">+</span>
+        </button>
+        <div class="process-panel" id="panel-hs">
+          <ol>
+            <li>Subcontractors and their Workers are linked to the projects they work on.</li>
+            <li>Weekly Labour records are created each week for headcount and hours.</li>
+            <li>Site activity is logged as Leading indicators; incidents as Lagging indicator.</li>
+            <li>Corrective Actions are created from either and tracked to closure.</li>
+            <li>Site Performance brings the week together per project.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="card card-branch" id="node-quality">
+        <span class="card-kicker">Shared board group</span>
+        <span class="card-title">Quality</span>
+        <ul class="board-list">
+          <li><a href="https://hol-den.monday.com/boards/5106892134" target="_blank" rel="noopener">Benchmark ↗</a><p>Benchmark scopes and documents per project.</p></li>
+          <li><a href="https://hol-den.monday.com/boards/5106894810" target="_blank" rel="noopener">Check Sheets ↗</a><p>ITP check sheets per scope, with inspectors and due dates.</p></li>
+          <li><a href="https://hol-den.monday.com/boards/5106941328" target="_blank" rel="noopener">Handovers ↗</a><p>Handover records per project.</p></li>
+          <li><a href="https://hol-den.monday.com/boards/5097027521" target="_blank" rel="noopener">Internal Snagging ↗</a><p>Snags with before/after photos and PM sign-off.</p></li>
+          <li><a href="https://hol-den.monday.com/boards/5107338558" target="_blank" rel="noopener">Corrective Actions (Quality) ↗</a><p>Quality actions tracked to closure.</p></li>
+          <li><a href="https://hol-den.monday.com/boards/5109654802" target="_blank" rel="noopener">Supplier Evaluation ↗</a><p>Supplier performance ratings.</p></li>
+        </ul>
+        <button class="process-toggle" type="button" aria-expanded="false" data-panel="panel-quality">
+          <span>How this fits together</span><span class="chevron">+</span>
+        </button>
+        <div class="process-panel" id="panel-quality">
+          <ol>
+            <li>Benchmark, Check Sheets and Handovers records are created when a project is set to Programme Set.</li>
+            <li>Check Sheets are completed during installation, with conditional reports under each.</li>
+            <li>Snags are logged on Internal Snagging and signed off by the PM.</li>
+            <li>Quality issues are tracked on Corrective Actions (Quality).</li>
+            <li>Suppliers are rated on Supplier Evaluation.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="card card-branch" id="node-reporting">
+        <span class="card-kicker">Shared board group</span>
+        <span class="card-title">Reporting</span>
+        <ul class="board-list">
+          <li><a href="https://hol-den.monday.com/boards/5107777871" target="_blank" rel="noopener">Client Report ↗</a><p>Client reports and their parts.</p></li>
+          <li><a href="https://hol-den.monday.com/boards/5107646065" target="_blank" rel="noopener">Leadership Report ↗</a><p>Month-end portfolio snapshot for leadership.</p></li>
+        </ul>
+        <button class="process-toggle" type="button" aria-expanded="false" data-panel="panel-reporting">
+          <span>How this fits together</span><span class="chevron">+</span>
+        </button>
+        <div class="process-panel" id="panel-reporting">
+          <ol>
+            <li>Client Report is updated weekly from the project and site performance data.</li>
+            <li>Leadership Report gives a month-end view across all projects.</li>
+            <li>Both boards are filled automatically, so they are for reading rather than editing.</li>
+          </ol>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="legend"><span class="dash"></span> links to the Projects board</div>
+
+</div>
+
+<div class="wrap tabpanel" id="tab-flow">
+  <div class="intro">
+    <h1>How a project actually runs</h1>
+    <p>The detailed step-by-step process behind the board map, from a won tender through to project completion. Purple text marks things a person does, green marks automation. Board tags link out to the shared boards. Grey tags mean the step happens on that project's own board, pick a project below to link those directly.</p>
+    <div class="project-picker-row">
+      <label for="project-picker">Show project-specific links for:</label>
+      <select id="project-picker">
+        <option value="">All projects (generic)</option>
+      </select>
+    </div>
+  </div>
+  <div class="flow-note">All boards referenced in this process are now confirmed and linked below.</div>
+  <div id="flow-phases"></div>
+</div>
+
+<script src="./js/navigator-utils.js?v=20261210"></script>
+<script src="./js/navigator-config.js?v=20261210"></script>
+<script src="./js/navigator-flow-data.js?v=20261210"></script>
+<script src="./js/navigator-map.js?v=20261210"></script>
+<script src="./js/navigator-flow.js?v=20261210"></script>
+<script src="./js/navigator-data.js?v=20261210"></script>
+<script src="./js/navigator-app.js?v=20261210"></script>
+
+</body>
+</html>
