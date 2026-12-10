@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/monday-sdk-js/dist/main.js"></script>
-<link rel="stylesheet" href="./css/navigator-styles.css?v=20261210">
+<link rel="stylesheet" href="./css/navigator-styles.css?v=20261210b">
 </head>
 <body>
 
@@ -32,7 +32,7 @@
 
   <div class="intro">
     <h1>Where everything lives</h1>
-    <p>A won tender stands up a project on the Projects board. From there, every project runs its own Project Board, created from the standard template, and feeds five shared board groups that give a single view across the whole portfolio. Click any board to open it in monday.</p>
+    <p>A won tender stands up a project on the Projects board. From there, every project runs its own Project Board, created from the standard template, and feeds five shared board groups that give a single view across the whole portfolio. Purple tags show the custom apps and the board you open each one from. Click any board to open it in monday.</p>
   </div>
 
   <div class="map">
@@ -58,6 +58,12 @@
           <a href="https://hol-den.monday.com/boards/5101238414" target="_blank" rel="noopener">Events ↗</a>
           <a href="https://hol-den.monday.com/boards/5103506035" target="_blank" rel="noopener">O&amp;M Documentation ↗</a>
         </div>
+        <div class="hub-apps">
+          <span class="snapshot-note">Apps and views on each project:</span>
+          <div class="app-tag"><span class="app-chip">App · Programme Planner</span><span class="app-desc">Imports the MS Project programme, shows it as a Gantt chart and marked-up programme, and exports to PDF.</span></div>
+          <div class="app-tag"><span class="app-chip">Board view · My week</span><span class="app-desc">For the site team: weekly progress updates on each project.</span></div>
+          <div class="app-tag"><span class="app-chip">Widgets · Site Installation Progress</span><span class="app-desc">Two widgets: the marked-up programme and the site installation summary.</span></div>
+        </div>
         <span class="snapshot-note">Live projects on this board:</span>
         <div class="project-rows" id="project-rows">
           <div class="project-loading">Loading projects...</div>
@@ -75,7 +81,7 @@
         <span class="card-kicker">Shared board group</span>
         <span class="card-title">Design</span>
         <ul class="board-list">
-          <li><a href="https://hol-den.monday.com/boards/5100466592" target="_blank" rel="noopener">Packages ↗</a><p>Design and procurement packages, their programme and criticality. Deliverables sit under each package.</p></li>
+          <li><a href="https://hol-den.monday.com/boards/5100466592" target="_blank" rel="noopener">Packages ↗</a><p>Design and procurement packages, their programme and criticality. Deliverables sit under each package.</p><div class="app-tag"><span class="app-chip">App · Design Package Timeline</span><span class="app-desc">Timeline of each package's deliverables: issue dates, client approval periods and overdue comments.</span></div></li>
           <li><a href="https://hol-den.monday.com/boards/5100466600" target="_blank" rel="noopener">Revisions ↗</a><p>Drawing and submittal revision register, one current revision per deliverable.</p></li>
           <li><a href="https://hol-den.monday.com/boards/5100466608" target="_blank" rel="noopener">Requests for Information ↗</a><p>RFIs raised from site and chased to a response.</p></li>
         </ul>
@@ -96,8 +102,8 @@
         <span class="card-kicker">Shared board group</span>
         <span class="card-title">Commercial &amp; Finance</span>
         <ul class="board-list">
-          <li><a href="https://hol-den.monday.com/boards/5100466517" target="_blank" rel="noopener">Material Orders ↗</a><p>The procurement schedule: every work package, its budget, route and award status.</p></li>
-          <li><a href="https://hol-den.monday.com/boards/5109239190" target="_blank" rel="noopener">Bulk Orders ↗</a><p>Supplier selection: RFQs, quotes and the chosen supplier per package.</p></li>
+          <li><a href="https://hol-den.monday.com/boards/5100466517" target="_blank" rel="noopener">Material Orders ↗</a><p>The procurement schedule: every work package, its budget, route and award status.</p><div class="app-tag"><span class="app-chip">App · Procurement Overview</span><span class="app-desc">One card per package, from supplier selection to PO, call-offs and delivery, showing anything running late.</span></div></li>
+          <li><a href="https://hol-den.monday.com/boards/5109239190" target="_blank" rel="noopener">Bulk Orders ↗</a><p>Supplier selection: RFQs, quotes and the chosen supplier per package.</p><div class="app-tag"><span class="app-chip">App · Supplier Selection</span><span class="app-desc">Sub-scopes, supplier quotes and files, values and the chosen supplier.</span></div></li>
           <li><a href="https://hol-den.monday.com/boards/5100466561" target="_blank" rel="noopener">Call-Offs ↗</a><p>Call-offs against framework and direct POs, with a delivery log per drop.</p></li>
           <li><a href="https://hol-den.monday.com/boards/5100466534" target="_blank" rel="noopener">Purchase Orders ↗</a><p>POs from request to close, created in Xero.</p></li>
           <li><a href="https://hol-den.monday.com/boards/5105206738" target="_blank" rel="noopener">Goods Received ↗</a><p>Deliveries received against PO lines.</p></li>
@@ -176,8 +182,8 @@
         <span class="card-kicker">Shared board group</span>
         <span class="card-title">Reporting</span>
         <ul class="board-list">
-          <li><a href="https://hol-den.monday.com/boards/5107777871" target="_blank" rel="noopener">Client Report ↗</a><p>Client reports and their parts.</p></li>
-          <li><a href="https://hol-den.monday.com/boards/5107646065" target="_blank" rel="noopener">Leadership Report ↗</a><p>Month-end portfolio snapshot for leadership.</p></li>
+          <li><a href="https://hol-den.monday.com/boards/5107777871" target="_blank" rel="noopener">Client Report ↗</a><p>Client reports and their parts.</p><div class="app-tag"><span class="app-chip">App · Client Report</span><span class="app-desc">Builds and exports the weekly client report for each project.</span></div></li>
+          <li><a href="https://hol-den.monday.com/boards/5107646065" target="_blank" rel="noopener">Leadership Report ↗</a><p>Month-end portfolio snapshot for leadership.</p><div class="app-tag"><span class="app-chip">App · Leadership Report</span><span class="app-desc">Portfolio pages for leadership, with filters and PDF export.</span></div></li>
         </ul>
         <button class="process-toggle" type="button" aria-expanded="false" data-panel="panel-reporting">
           <span>How this fits together</span><span class="chevron">+</span>
@@ -194,7 +200,7 @@
     </div>
   </div>
 
-  <div class="legend"><span class="dash"></span> links to the Projects board</div>
+  <div class="legend"><span class="dash"></span> links to the Projects board <span class="app-chip">App · name</span> a custom app, opened from that board's view tabs</div>
 
 </div>
 
@@ -213,13 +219,13 @@
   <div id="flow-phases"></div>
 </div>
 
-<script src="./js/navigator-utils.js?v=20261210"></script>
-<script src="./js/navigator-config.js?v=20261210"></script>
-<script src="./js/navigator-flow-data.js?v=20261210"></script>
-<script src="./js/navigator-map.js?v=20261210"></script>
-<script src="./js/navigator-flow.js?v=20261210"></script>
-<script src="./js/navigator-data.js?v=20261210"></script>
-<script src="./js/navigator-app.js?v=20261210"></script>
+<script src="./js/navigator-utils.js?v=20261210b"></script>
+<script src="./js/navigator-config.js?v=20261210b"></script>
+<script src="./js/navigator-flow-data.js?v=20261210b"></script>
+<script src="./js/navigator-map.js?v=20261210b"></script>
+<script src="./js/navigator-flow.js?v=20261210b"></script>
+<script src="./js/navigator-data.js?v=20261210b"></script>
+<script src="./js/navigator-app.js?v=20261210b"></script>
 
 </body>
 </html>

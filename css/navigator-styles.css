@@ -237,3 +237,11 @@ a.card:hover .card-open{ color:var(--blue); background:var(--blue-wash); }
   .card-branch{ max-width:none; }
 }
 @media (prefers-reduced-motion: reduce){ .card{ transition:none; } }
+
+/* Apps on the Board Map: purple tags under the board each app opens from */
+.app-tag{ display:flex; flex-direction:column; gap:3px; margin-top:7px; }
+.app-chip{ align-self:flex-start; font-size:10.5px; font-weight:700; color:#6a3fb0; background:#f1ebfb; padding:3px 8px; border-radius:999px; line-height:1.4; }
+.app-desc{ font-size:11px; line-height:1.45; color:var(--ink-mute); }
+.hub-apps{ display:flex; flex-direction:column; gap:4px; margin:0 0 14px; padding-bottom:12px; border-bottom:1px solid var(--line-soft); }
+.hub-apps .snapshot-note{ margin-bottom:0; }
+.legend .app-chip{ margin-left:16px; }

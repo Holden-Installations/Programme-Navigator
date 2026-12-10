@@ -26,4 +26,4 @@ It needs the `MONDAY_API_TOKEN` repository secret and the app id set in that fil
 To push by hand instead: `mapps code:push -c -d <this folder>`.
 
 When you change a file, bump the `?v=` stamp on its `<script>` / `<link>` in `index.html`
-(currently `20261210`) so browsers fetch the new copy.
+(currently `20261210b`) so browsers fetch the new copy.
