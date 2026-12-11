@@ -6,26 +6,13 @@ if (monday && typeof monday.setApiVersion === "function") {
   monday.setApiVersion(CONFIG.apiVersion);
 }
 
-// The hosted SDK build currently in use here has dropped the .api()
-// convenience wrapper (monday.com shipped this recently). .api() was
-// always just a thin call to the SDK's internal _localApi('api', ...),
-// which is still present, so fall back to it directly when .api is gone.
-// monday.api() normally unwraps the postMessage envelope for you,
-// returning just {data, errors}. Our fallback via _localApi('api', ...)
-// does NOT unwrap it - it resolves with the full envelope
-// { method, data: { data: {...}, errors: [...] }, requestId }.
-// Normalize both paths to the same {data, errors} shape.
+// The SDK is pinned to monday-sdk-js 0.5.9 in index.html, so monday.api()
+// and setApiVersion() are always available. Every call uses CONFIG.apiVersion.
 function mondayApi(query) {
-  if (typeof monday.api === "function") {
-    return monday.api(query);
+  if (!monday || typeof monday.api !== "function") {
+    return Promise.reject(new Error("The monday SDK did not load."));
   }
-  if (typeof monday._localApi === "function") {
-    return monday._localApi("api", { query: query }).then(function (envelope) {
-      var inner = (envelope && envelope.data) ? envelope.data : envelope;
-      return { data: inner ? inner.data : undefined, errors: inner ? inner.errors : undefined };
-    });
-  }
-  return Promise.reject(new Error("Neither monday.api nor monday._localApi is available on this SDK build."));
+  return monday.api(query);
 }
 
 function ragClass(text) {
