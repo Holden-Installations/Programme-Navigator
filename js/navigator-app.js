@@ -70,6 +70,7 @@ function render(items, boardByItemId) {
   if (!monday) {
     rowsEl.innerHTML = '<div class="project-error">Live projects only load inside monday.com.</div>';
     showError('window.mondaySdk is not available - the SDK script may not have loaded.');
+    AM.reportLoadFailure(new Error('window.mondaySdk is not available - the SDK script may not have loaded.'), "Couldn't start");
     return;
   }
 
@@ -100,6 +101,7 @@ function render(items, boardByItemId) {
       })
       .catch(function (err) {
         console.error(err);
+        AM.reportLoadFailure(err, "Couldn't load projects");
         var msg = (err && err.message) ? err.message : JSON.stringify(err);
         if (err && err.data) {
           msg += " | detail: " + JSON.stringify(err.data);

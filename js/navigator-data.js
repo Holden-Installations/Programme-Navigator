@@ -5,6 +5,16 @@ var monday = window.mondaySdk ? window.mondaySdk() : null;
 if (monday && typeof monday.setApiVersion === "function") {
   monday.setApiVersion(CONFIG.apiVersion);
 }
+// Error monitoring lives in js/monitoring.js (loaded first in the page head).
+// If that file ever fails to load, these do-nothing stand-ins keep the app working.
+var AM = window.AppMonitoring || {
+  attach: function () {},
+  wrapApiCall: function (p) { return p; },
+  reportApiFailure: function (e) { return e; },
+  reportLoadFailure: function () {},
+  report: function () {}
+};
+if (monday) AM.attach(monday);
 
 // The SDK is pinned to monday-sdk-js 0.5.9 in index.html, so monday.api()
 // and setApiVersion() are always available. Every call uses CONFIG.apiVersion.
@@ -12,7 +22,7 @@ function mondayApi(query) {
   if (!monday || typeof monday.api !== "function") {
     return Promise.reject(new Error("The monday SDK did not load."));
   }
-  return monday.api(query);
+  return AM.wrapApiCall(monday.api(query));
 }
 
 function ragClass(text) {
