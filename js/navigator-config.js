@@ -3,7 +3,7 @@
  */
 var CONFIG = {
   accountDomain: "hol-den.monday.com",
-  apiVersion: "2024-10",
+  apiVersion: "2026-07",
   // Columns on the Projects board this view is installed on
   columns: {
     rag: "portfolio_project_rag",
