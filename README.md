@@ -30,7 +30,7 @@ API calls go through `AppMonitoring.wrapApiCall()`, and a failed project load is
 
 ## monday.com API version
 
-All monday.com calls use API version **2026-07**, the same as the n8n workflows (handover document, Section 9.1).
+All monday.com calls use API version **2026-07**.
 It is set in `js/navigator-config.js` (`apiVersion: "2026-07"`) and applied with `monday.setApiVersion()` in
 `js/navigator-data.js`. The monday SDK is loaded from jsDelivr, pinned to `monday-sdk-js@0.5.9`; keep it pinned,
 because the unpinned "latest" build has been unreliable.
